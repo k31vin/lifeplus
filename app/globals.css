@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-source-sans), "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --color-ink: #161616;
+  --color-red: #d0121a;
+  --color-red-dark: #9e0e14;
+  --color-cream: #f3eee6;
+  --color-paper: #fffcf8;
+  --color-stone: #e7dfd3;
+  --color-muted: #5c564e;
+  --color-line: #ddd4c8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  background: white;
+  color: var(--color-ink);
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.btn-primary {
+  background: var(--color-red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-red-dark);
+}
+
+.btn-light {
+  border: 1px solid white;
+  color: white;
+}
+
+.btn-light:hover {
+  background: white;
+  color: var(--color-ink);
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: white;
+}
+
+.btn-ink:hover {
+  background: #2c2c2c;
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.btn-ghost:hover {
+  background: var(--color-ink);
+  color: white;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field span {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: white;
+  color: var(--color-ink);
+  padding: 0.72rem 0.8rem;
+  font-size: 1rem;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--color-red);
+}
+
+.field-error {
+  color: var(--color-red-dark);
+  font-size: 0.85rem;
+}
+
+.menu-summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
