@@ -6,16 +6,16 @@ import { company } from "@/lib/content/site";
 export const metadata = {
   title: "About",
   description:
-    "Life Plus Limited company profile: vision, mission, values, approach, team, and named clients.",
+    "Life Plus Limited: vision, mission, values, how we work, the team, and clients.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Company profile"
+        eyebrow="About"
         title="Life Plus Limited"
-        lede="A brochure page drawn from the May 2023 company profile and the public website. Vision, mission, and values are the published wording."
+        lede="Emergency preparedness, response, and safety management training, from Nairobi, since 2014."
       />
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6">
         <section className="max-w-3xl space-y-4 text-lg leading-8">
@@ -45,9 +45,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-muted">
-            These five words are published on the website. The profile does not add definitions.
-          </p>
         </section>
 
         <section>
@@ -73,7 +70,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-3xl">The team named in the profile</h2>
+          <h2 className="font-serif text-3xl">The team</h2>
           <div className="mt-4 max-w-3xl space-y-3 leading-7">
             {profileNarrative.team.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -90,14 +87,13 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-3xl">Clients named in May 2023</h2>
+          <h2 className="font-serif text-3xl">Clients</h2>
           <p className="mt-3 max-w-3xl leading-7 text-muted">
-            The profile says Life Plus has worked with financial-services clients including UAP Old
-            Mutual, Prudential Life Assurance, and AON Minet Consulting Limited, and with organisations
-            including General Electric E.A., Spectre East Africa, Air Kenya, Kenya Medical Association,
-            and Sunbird Business Service. It presents the sample below, grouped as first aid, occupational
-            health and safety, and fire safety, and says a high retention rate is testament to the quality
-            of the work.
+            We have worked with financial-services clients including UAP Old Mutual, Prudential Life
+            Assurance, and AON Minet Consulting Limited, and with organisations including General Electric
+            E.A., Spectre East Africa, Air Kenya, Kenya Medical Association, and Sunbird Business Service.
+            A sample of that work is below, grouped as first aid, occupational health and safety, and fire
+            safety. A high share of clients return, which we take as a mark of the work.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {clientColumns.map((column) => (

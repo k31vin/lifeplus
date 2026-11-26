@@ -46,7 +46,7 @@ async function ServiceBody({ params }: { params: Promise<{ slug: string }> }) {
           {service.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <h2 className="pt-4 font-serif text-3xl">What the profile names</h2>
+          <h2 className="pt-4 font-serif text-3xl">What this covers</h2>
           <ul className="list-disc space-y-2 pl-5">
             {service.includes.map((item) => (
               <li key={item}>{item}</li>
@@ -56,7 +56,7 @@ async function ServiceBody({ params }: { params: Promise<{ slug: string }> }) {
         <aside className="h-fit border border-line bg-cream p-6">
           <h2 className="font-serif text-2xl">Ask for a quotation</h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            No fee is published for this service unless a related course page shows one.
+            Course fees are on the course pages. For consultancy, equipment, and support, we quote the brief.
           </p>
           <Link href={`/quotation?service=${service.slug}`} className="btn btn-primary mt-5">
             Request a quotation
@@ -64,7 +64,7 @@ async function ServiceBody({ params }: { params: Promise<{ slug: string }> }) {
           {related.length > 0 ? (
             <div className="mt-8">
               <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-red">
-                Related published courses
+                Related courses
               </h3>
               <ul className="mt-3 space-y-2">
                 {related.map((course) => (

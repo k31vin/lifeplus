@@ -70,9 +70,9 @@ export const courses: CourseContent[] = [
     durationLabel: "3 days",
     priceLabel: "$55",
     notes: [
-      "The public course page lists the level as Advance and the price as $55.",
-      "The same page says the programme totals 18 hours and must be completed within 9 weeks, usually over 3 consecutive days or one day a week for three weeks.",
-      "The published syllabus is a workplace first aid programme. It is a different offer from the health and safety audit work described in the company profile.",
+      "Advance level. Fee $55.",
+      "18 hours, to be completed within 9 weeks. Usually 3 consecutive days, or one day a week for three weeks.",
+      "This is a workplace first aid course. A health and safety audit is arranged separately.",
     ],
     sections: [
       {
@@ -128,9 +128,9 @@ export const courses: CourseContent[] = [
     durationLabel: "3 days",
     priceLabel: "$220",
     notes: [
-      "The public course page lists the level as Advance and the price as $220.",
-      "The page says ACLS is conducted once every month, over 3 full days, and that the certificate is valid for 3 years.",
-      "The short description on the live page is cut off at “prearres”. The sentence above completes that word as prearrest.",
+      "Advance level. Fee $220.",
+      "Runs once every month, over 3 full days.",
+      "The certificate is valid for 3 years.",
     ],
     sections: [
       {
@@ -155,7 +155,7 @@ export const courses: CourseContent[] = [
         paragraphs: [
           "The programme presents 10 interactive hospital-based cases to teach ACLS knowledge, building on BLS for healthcare providers and on continuous, high-quality CPR.",
           "Providers practise treating adult victims of cardiac arrest or other cardiopulmonary emergencies, and earn an ACLS certificate of completion for the healthcare providers course.",
-          "ACLS is conducted once every month and takes 3 full days with experienced instructors. The page says the course uses American Heart Association (AHA) guidelines. Certificate validity is 3 years, and the course fee is $220.",
+          "ACLS runs once every month and takes 3 full days with experienced instructors. Teaching follows American Heart Association (AHA) guidelines. The certificate is valid for 3 years. The fee is $220.",
         ],
       },
     ],
@@ -174,15 +174,15 @@ export const courses: CourseContent[] = [
     durationLabel: "2 days",
     priceLabel: "$75",
     notes: [
-      "The course list shows a price of $75.",
-      "The course text also states a discounted fee of Kshs 7,500 per participant for the whole course. That fee is said to cover participant resource material, learning aids, and writing material.",
+      "Listed at $75.",
+      "A course fee of Kshs 7,500 per participant covers the full course, including resource material, learning aids, and writing material.",
     ],
     sections: [
       {
         heading: "How it runs",
         paragraphs: [
           "The course takes at least 24 hours (2 days). Employees are selected from various departments to be team leaders and to train others in what must be done in case of fire.",
-          "The page says the principles are taught through guided practical examples, including firefighting. Training is conducted in groups of 30 participants at the client’s venue.",
+          "The principles are taught through guided practical examples, including firefighting. Training runs in groups of 30 participants at your venue.",
         ],
       },
       {
@@ -201,9 +201,9 @@ export const courses: CourseContent[] = [
         ],
       },
       {
-        heading: "Fee stated on the course page",
+        heading: "Fee",
         paragraphs: [
-          "The page states a discounted fee of Kshs 7,500 per participant for the entire course. It says the fee covers participant resource material and learning aids, and participant writing material. The same page’s price field shows $75.",
+          "Kshs 7,500 per participant for the full course. The fee covers resource material, learning aids, and writing material. The course is also listed at $75.",
         ],
       },
     ],
@@ -222,8 +222,8 @@ export const courses: CourseContent[] = [
     durationLabel: "2 days",
     priceLabel: "$45",
     notes: [
-      "The public course page lists the level as Beginner and the price as $45.",
-      "This is described as a re-qualification course, not a first attendance.",
+      "Beginner level. Fee $45.",
+      "This is a re-qualification course for people who already hold a valid first aid certificate.",
     ],
     sections: [
       {
@@ -254,7 +254,7 @@ export const courses: CourseContent[] = [
       {
         heading: "Certification",
         paragraphs: [
-          "Delegates who complete this re-certification, including the practical assessments, receive a Life Plus certificate valid for a further 2 years. The page recommends that first aiders undertake a 3-hour refresher annually.",
+          "Delegates who complete this re-certification, including the practical assessments, receive a Life Plus certificate valid for a further 2 years. We recommend that first aiders take a 3-hour refresher each year.",
         ],
       },
     ],
@@ -273,11 +273,9 @@ export const courses: CourseContent[] = [
     durationLabel: "1 day",
     priceLabel: "$80",
     notes: [
-      "The course list shows 1 day and Advance. The price field shows $80.",
-      "The course description says the duration is 2 days and the cost is $80.",
-      "The page names the teacher as Life Plus Team.",
-      "A lesson titled Introduction is listed with a duration of 00:01:00.",
-      "The page lists every weekday and weekend as “Whole Day”. That reads as an unset timetable, so it is not shown here as a schedule.",
+      "Advance level. Fee $80.",
+      "Allow two days. You may also see this course listed as one day.",
+      "Taught by the Life Plus team.",
     ],
     sections: [
       {
@@ -289,7 +287,7 @@ export const courses: CourseContent[] = [
         ],
       },
       {
-        heading: "Modules listed on the course page",
+        heading: "Modules",
         items: [
           "Prudent heart living",
           "CPR with an advanced airway",
@@ -317,7 +315,7 @@ export const courses: CourseContent[] = [
         heading: "Certification and duration",
         paragraphs: [
           "On successful completion, students receive a BLS for Healthcare Providers course completion certificate, valid for two years.",
-          "The description states that the course duration is 2 days and the cost is $80. The course list shows 1 day.",
+          "Allow two days. The fee is $80. You may also see this course listed as one day.",
         ],
       },
     ],

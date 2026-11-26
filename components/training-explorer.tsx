@@ -10,11 +10,11 @@ export async function TrainingExplorer({ searchParams }: { searchParams: SearchP
   const category = firstParam(params.category);
   const rows = await listCourses({ q, level, category });
 
-  let empty = "No published course matches this search.";
+  let empty = "No course matches that search. Try another word, or call us and we will help you find the right programme.";
   if (category === "Rescue Services" || category === "General") {
-    empty = `${category} is a category on the public course list. No course is published in it.`;
+    empty = `We do not have an open course in ${category} right now. Call the office if you need this training arranged.`;
   } else if (level === "intermediate") {
-    empty = "Intermediate is a listed level. No published course uses it.";
+    empty = "We do not have an intermediate course open right now. Beginner and Advance programmes are on the list.";
   }
 
   return (
@@ -50,7 +50,7 @@ export async function TrainingExplorer({ searchParams }: { searchParams: SearchP
       </form>
 
       <p className="mt-6 text-sm text-muted">
-        {rows.length === 1 ? "1 published course" : `${rows.length} published courses`}
+        {rows.length === 1 ? "1 course" : `${rows.length} courses`}
       </p>
 
       {rows.length === 0 ? (

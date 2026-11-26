@@ -5,7 +5,7 @@ import { listReviews } from "@/lib/db/queries";
 
 export const metadata = {
   title: "Testimonials",
-  description: "Reviews published on Life Plus course pages. The public testimonials page has no quotations.",
+  description: "What learners have said about Life Plus courses.",
 };
 
 export default function TestimonialsPage() {
@@ -13,8 +13,8 @@ export default function TestimonialsPage() {
     <>
       <PageIntro
         eyebrow="Testimonials"
-        title="What is actually published"
-        lede="The testimonials page on the current site has no quotations. The only public comments are the reviews attached to course pages. Both are shown here, including the critical one."
+        title="From our learners"
+        lede="Ratings and comments from people who have taken our courses."
       />
       <Suspense fallback={<BlockFallback label="Loading reviews" />}>
         <ReviewList />
@@ -26,7 +26,7 @@ export default function TestimonialsPage() {
 async function ReviewList() {
   const reviews = await listReviews();
   if (reviews.length === 0) {
-    return <p className="mx-auto max-w-6xl px-4 py-12 text-muted sm:px-6">No reviews are stored.</p>;
+    return <p className="mx-auto max-w-6xl px-4 py-12 text-muted sm:px-6">No reviews yet.</p>;
   }
 
   return (
@@ -39,7 +39,7 @@ async function ReviewList() {
           {review.body ? (
             <p className="mt-4 max-w-3xl leading-7">{review.body}</p>
           ) : (
-            <p className="mt-4 text-muted">A five-star rating was published without a written comment.</p>
+            <p className="mt-4 text-muted">Rated five stars.</p>
           )}
           <p className="mt-4 text-sm">
             On{" "}

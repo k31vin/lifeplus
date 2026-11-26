@@ -15,7 +15,7 @@ export default function ServicesPage() {
       <PageIntro
         eyebrow="Services"
         title="Health, safety, training, and equipment"
-        lede="Training is what the public website shows in detail. These pages also set out the wider services named in the company profile. Nothing here adds a service, a price, or a result that those sources do not state."
+        lede="Consultancy, audits, disaster preparedness, emergency training, medical equipment, and on-site medical support. Ask for a quotation and we will scope the work to your organisation."
       />
       <Suspense fallback={<BlockFallback label="Loading services" />}>
         <ServiceList />

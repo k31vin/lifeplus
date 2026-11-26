@@ -15,7 +15,7 @@ export default function TrainingPage({ searchParams }: { searchParams: SearchPar
       <PageIntro
         eyebrow="Training"
         title="Training programmes"
-        lede="Five courses are published, with the levels and categories used on the current site. Rescue Services, General, and Intermediate are on the filters and have no course assigned."
+        lede="Workplace first aid, fire marshal training, basic life support, and advanced cardiac life support. Filter by level or category, or search by name."
       />
       <Suspense fallback={<BlockFallback label="Loading courses" />}>
         <TrainingExplorer searchParams={searchParams} />

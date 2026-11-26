@@ -122,8 +122,8 @@ export async function submitQuotation(
 
   const course = parsed.data.course ? courseBySlug(parsed.data.course) : undefined;
   if (parsed.data.course && !course) {
-    return failure("Choose a published course, or leave the course blank.", values, {
-      course: "That course is not on the published list.",
+    return failure("Choose a course we offer, or leave the course blank.", values, {
+      course: "That course is not on our list.",
     });
   }
 
@@ -187,8 +187,8 @@ export async function submitRegistration(
 
   const course = courseBySlug(parsed.data.course);
   if (!course) {
-    return failure("Choose a published course.", values, {
-      course: "That course is not on the published list.",
+    return failure("Choose a course we offer.", values, {
+      course: "That course is not on our list.",
     });
   }
 

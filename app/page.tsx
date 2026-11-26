@@ -137,11 +137,10 @@ export default function HomePage() {
 
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="font-serif text-3xl">Named in the company profile</h2>
+          <h2 className="font-serif text-3xl">Clients</h2>
           <p className="mt-3 max-w-3xl text-muted">
-            The May 2023 company profile names work with financial-services and other organisations,
-            including the names below, and says a high retention rate is part of the record. The full
-            sample is on the about page.
+            Organisations we have trained and advised include the names below. Many of them come back.
+            The fuller list is on the about page.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {namedClients.map((name) => (
@@ -151,7 +150,7 @@ export default function HomePage() {
             ))}
           </ul>
           <Link href="/about" className="btn btn-ink mt-8">
-            Read the company profile
+            About us
           </Link>
         </div>
       </section>
@@ -174,8 +173,8 @@ async function HomeCatalogue() {
             <Image src="/brand/mark-heart-cross.png" alt="" width={64} height={64} className="h-12 w-12" />
             <h2 className="mt-3 font-serif text-4xl">What we do</h2>
             <p className="mt-3 max-w-2xl text-muted">
-              The public site leads with training. The company profile also names consultancy, environmental
-              audit, disaster preparedness, medical equipment, and emergency support services.
+              Consultancy, environmental audits, disaster preparedness, emergency response training,
+              medical equipment, and emergency support.
             </p>
           </div>
           <Link href="/services" className="btn btn-ghost">
@@ -202,8 +201,8 @@ async function HomeCatalogue() {
               <div>
                 <h2 className="font-serif text-4xl">Find your course</h2>
                 <p className="mt-3 max-w-2xl text-muted">
-                  Levels on the public list are Beginner, Intermediate, and Advance. Categories are Medical
-                  Programs, Health & Safety Programs, Rescue Services, and General.
+                  Filter by Beginner, Intermediate, or Advance, and by Medical Programs, Health & Safety
+                  Programs, Rescue Services, or General.
                 </p>
               </div>
             </div>

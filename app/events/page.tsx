@@ -3,7 +3,7 @@ import { PageIntro } from "@/components/ui";
 
 export const metadata = {
   title: "Events",
-  description: "Public events from Life Plus Limited. None are listed on the current events page.",
+  description: "Ask Life Plus for the next training date, or book a course at your workplace.",
 };
 
 export default function EventsPage() {
@@ -11,18 +11,18 @@ export default function EventsPage() {
     <>
       <PageIntro
         eyebrow="Events"
-        title="No public events are listed"
-        lede="The events page on lifeplus.co.ke does not publish any dated events. This page does not add any."
+        title="Training dates"
+        lede="Tell us the course and the dates that suit you. We confirm a place, or we bring the training to your site."
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="max-w-3xl space-y-4 text-lg leading-8">
           <p>
-            The Advanced Cardiac Life Support course page says that programme is conducted once every
-            month and takes three full days. It does not publish the next date.
+            Advanced Cardiac Life Support runs once every month and takes three full days. Ask us for
+            the next date.
           </p>
           <p>
-            Several course pages say training can be held at a client location. Ask for a date through
-            the registration or quotation form.
+            Most courses can be held at your workplace. Send the dates and location through the
+            registration or quotation form.
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">

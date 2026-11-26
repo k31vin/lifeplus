@@ -15,7 +15,7 @@ export default function QuotationPage({ searchParams }: { searchParams: SearchPa
       <PageIntro
         eyebrow="Quotation"
         title="Request a quotation"
-        lede="Use this for consultancy, an environmental audit, disaster preparedness, equipment, emergency support, or a training programme. Training prices that are already published stay on the course pages."
+        lede="Tell us about the consultancy, audit, training, equipment, or support you need. We will come back with a quotation. Course fees are on each course page."
       />
       <Suspense fallback={<BlockFallback label="Loading the quotation form" />}>
         <QuotePanel searchParams={searchParams} />

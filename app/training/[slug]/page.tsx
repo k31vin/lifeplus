@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { RegistrationForm } from "@/components/forms";
 import { BlockFallback, PageIntro, Stars } from "@/components/ui";
 import { courseBySlug, courses } from "@/lib/content/courses";
+import { quizDurationLabel } from "@/lib/content/quizzes";
 import { serviceBySlug } from "@/lib/content/services";
 import { levelLabel } from "@/lib/content/site";
 import { getCourse } from "@/lib/db/queries";
@@ -51,7 +52,7 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
             {[
               ["Level", levelLabel(course.level)],
               ["Duration", course.durationLabel],
-              ["Listed price", course.priceLabel],
+              ["Fee", course.priceLabel],
               ["Category", course.category],
             ].map(([label, value]) => (
               <div key={label} className="bg-white p-4">
@@ -89,21 +90,22 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
 
           {course.quizTitle ? (
             <p className="text-sm leading-6 text-muted">
-              A quiz titled {course.quizTitle} is listed
-              {course.quizSeconds ? ` at ${course.quizSeconds.toLocaleString("en-KE")} seconds` : ""}. The
-              questions are not public. See <Link href="/questions" className="underline">Questions</Link>.
+              Practice quiz: {course.quizTitle}
+              {course.quizSeconds ? `, ${quizDurationLabel(course.quizSeconds)}` : ""}. It is for learners
+              on this course. See <Link href="/questions" className="underline">Questions</Link>, or call
+              the office if you want to sit it.
             </p>
           ) : null}
 
           <section>
-            <h2 className="font-serif text-3xl">Reviews published on this course</h2>
+            <h2 className="font-serif text-3xl">Reviews</h2>
             {reviews.length === 0 ? (
-              <p className="mt-3 text-muted">No ratings are published for this course.</p>
+              <p className="mt-3 text-muted">No reviews yet.</p>
             ) : (
               <div className="mt-4 space-y-4">
                 <Stars rating={average} />
                 <p className="text-sm text-muted">
-                  {reviews.length} published {reviews.length === 1 ? "rating" : "ratings"}
+                  {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
                 </p>
                 {reviews.map((review) => (
                   <blockquote key={review.id} className="border border-line bg-white p-4">
@@ -113,7 +115,7 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
                     {review.body ? (
                       <p className="mt-3 leading-7">{review.body}</p>
                     ) : (
-                      <p className="mt-3 text-muted">No written comment was published with this rating.</p>
+                      <p className="mt-3 text-muted">Rated five stars.</p>
                     )}
                   </blockquote>
                 ))}

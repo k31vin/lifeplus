@@ -15,16 +15,16 @@ export const services: ServiceContent[] = [
     summary:
       "Health and safety consulting and health and safety audits, for organisations that need clearer awareness, preparedness, and response.",
     paragraphs: [
-      "The company profile describes an integrated health and safety offer: consulting, training, safety and medical equipment, and emergency support services. Consultancy in that profile covers business continuity and disaster recovery planning, health and safety audit, and environmental audit.",
-      "This page is the health and safety audit and advisory work. Environmental audit and disaster preparedness are described on their own pages, using the same profile. The published course titled Occupational Health & Safety is a workplace first aid programme. Its syllabus is first aid, not an audit method.",
-      "Life Plus aims to help individuals and organisations raise their awareness of safety matters, prepare for issues that arise, and respond effectively. The profile’s own line is that prevention is better than cure, and that the goal is to move organisations up the safety chain.",
-      "The profile does not publish a fee schedule for consultancy. A quotation is how a specific audit or advisory brief is scoped.",
+      "We work with organisations on health and safety as one offer: consulting, training, safety and medical equipment, and emergency support. A consultancy brief can cover business continuity and disaster recovery planning, a health and safety audit, and an environmental audit.",
+      "This page is the health and safety audit and advisory work. Environmental audit and disaster preparedness are set out on their own pages. The Occupational Health & Safety course is a workplace first aid programme. Its syllabus is first aid, separate from an audit.",
+      "We help people and organisations notice safety risks, prepare for what can arise, and respond when it does. Prevention is better than cure. The aim is to move an organisation further up the safety chain.",
+      "There is no standard fee list for consultancy. Tell us the site and the brief, and we will quote the work.",
     ],
     includes: [
       "Health and safety audit",
-      "Advisory support where work is not limited to a traditional office",
-      "A collaborative, customised delivery style, as the profile describes it",
-      "Advisors whose published roles include OHS auditor and fire risk assessor",
+      "Advice for teams whose work is not limited to a traditional office",
+      "A collaborative, customised way of working with you",
+      "Advisors who also work as OHS auditors and fire risk assessors",
     ],
     relatedCourseSlugs: ["occupational-health-safety"],
     sortOrder: 1,
@@ -32,17 +32,12 @@ export const services: ServiceContent[] = [
   {
     slug: "environmental-audits",
     title: "Environmental audits",
-    summary:
-      "Environmental audit, named in the company profile as part of health and safety consultancy.",
+    summary: "Environmental audits as part of our health and safety consultancy.",
     paragraphs: [
-      "Environmental audit is listed in the company profile with health and safety audit and business continuity / disaster recovery planning.",
-      "The named health and safety advisor’s roles include environmental risk assessor. The profile does not publish a method, a statutory schedule, or a price for an environmental audit.",
-      "Tell us the site or organisation and we will treat it as a quotation request.",
+      "An environmental audit sits with health and safety audit and with business continuity and disaster recovery planning.",
+      "Our health and safety advisors include an environmental risk assessor. Tell us the site or the organisation and we will quote the audit.",
     ],
-    includes: [
-      "Environmental audit",
-      "Environmental risk assessment, named among the lead advisor roles",
-    ],
+    includes: ["Environmental audit", "Environmental risk assessment"],
     relatedCourseSlugs: [],
     sortOrder: 2,
   },
@@ -52,9 +47,9 @@ export const services: ServiceContent[] = [
     summary:
       "Business continuity and disaster recovery planning, with fire and disaster response training.",
     paragraphs: [
-      "The company profile frames the work as awareness, preparedness, and a timely response, including where people are outside a traditional office and where risks include viral outbreaks.",
-      "The consultancy line names business continuity and disaster recovery planning. The training line names fire and disaster response. The published Fire Marshall Training course is the course page that matches that training.",
-      "No consultancy fee is published. The Fire Marshall course page publishes its own listed price.",
+      "The work is awareness, preparedness, and a response that arrives on time. That includes people working away from a traditional office, and risks such as viral outbreaks.",
+      "Consultancy covers business continuity and disaster recovery planning. Training covers fire and disaster response. Fire Marshall Training is the course for that training.",
+      "Consultancy is quoted for the brief. Fire Marshall Training has its own course fee.",
     ],
     includes: [
       "Business continuity planning",
@@ -70,10 +65,10 @@ export const services: ServiceContent[] = [
     summary:
       "Occupational safety and health, first aid, ACLS, BLS, fire and disaster response, and basic counselling support.",
     paragraphs: [
-      "Life Plus Limited describes itself as a boutique consultancy specialising in emergency preparedness, response, and safety management training. It was established in 2014.",
-      "The company profile lists training as occupational safety and health, first aid, ACLS, BLS, fire and disaster response, and basic counselling support. The public course list publishes five programmes, with a level, a duration, and a price.",
-      "Basic counselling support is named in the profile. It does not have its own published course page or fee.",
-      "The profile says trainers are accredited by top bodies in health and safety, and that certified trainers are also practicing medics and first responders.",
+      "Life Plus Limited is a boutique consultancy in emergency preparedness, response, and safety management training. We were established in 2014.",
+      "Training covers occupational safety and health, first aid, ACLS, BLS, fire and disaster response, and basic counselling support. Five courses are open for booking, each with a level, a duration, and a fee.",
+      "Basic counselling support can be included in a training brief. Ask for it when you request a quotation.",
+      "Trainers are accredited by leading health and safety bodies. Certified trainers are also practising medics and first responders.",
     ],
     includes: [
       "Occupational safety and health",
@@ -81,7 +76,7 @@ export const services: ServiceContent[] = [
       "Advanced cardiac life support (ACLS)",
       "Basic life support (BLS)",
       "Fire and disaster response",
-      "Basic counselling support, named in the profile without a published course page",
+      "Basic counselling support",
     ],
     relatedCourseSlugs: [
       "occupational-health-safety",
@@ -95,18 +90,12 @@ export const services: ServiceContent[] = [
   {
     slug: "medical-equipment",
     title: "Medical equipment solutions",
-    summary:
-      "Safety equipment, monitors, defibrillators, and ICU equipment.",
+    summary: "Safety equipment, monitors, defibrillators, and ICU equipment.",
     paragraphs: [
-      "The company profile lists safety and medical equipment as its own line: safety equipment, monitors, defibrillators, and ICU equipment.",
-      "Neither the public website nor the profile publishes a product catalogue, specifications, or prices. A quotation is the way to ask for a particular item or set of equipment.",
+      "We supply safety and medical equipment: safety equipment, monitors, defibrillators, and ICU equipment.",
+      "Tell us the item or the set you need and we will quote it.",
     ],
-    includes: [
-      "Safety equipment",
-      "Monitors",
-      "Defibrillators",
-      "ICU equipment",
-    ],
+    includes: ["Safety equipment", "Monitors", "Defibrillators", "ICU equipment"],
     relatedCourseSlugs: [],
     sortOrder: 5,
   },
@@ -115,8 +104,8 @@ export const services: ServiceContent[] = [
     title: "Emergency and support medical services",
     summary: "Rescue services, ambulatory care, and home care.",
     paragraphs: [
-      "The company profile groups rescue services, ambulatory care, and home care as emergency and other support medical services.",
-      "The public course list includes a Rescue Services category. No course is published in that category. No fee is published for rescue, ambulatory care, or home care.",
+      "Rescue services, ambulatory care, and home care are part of our emergency and support medical services.",
+      "Tell us what you need and where, and we will quote the support.",
     ],
     includes: ["Rescue services", "Ambulatory care", "Home care"],
     relatedCourseSlugs: [],

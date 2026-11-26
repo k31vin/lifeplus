@@ -1,39 +1,39 @@
 export const profileNarrative = {
   focus:
-    "Life Plus aims to support individuals and organisations to enhance their awareness of safety matters, their preparedness to address arising issues, and their ability to respond. The profile’s line is that prevention is better than cure, and that the goal is to move organisations up the safety chain.",
+    "We help individuals and organisations become more aware of safety, more prepared for what arises, and more able to respond. Prevention is better than cure. The aim is to move organisations up the safety chain.",
   challenges:
-    "In a work environment that is no longer only the traditional office, employees and organisations have to manage health and safety risks wherever they are. The profile cites new risks such as viral outbreaks, and the need for the right awareness and preparedness so the response is the right one and is on time. It treats employees as an organisation’s key asset, and health and safety as part of the employee value proposition.",
+    "Work is no longer only the traditional office. People and organisations have to manage health and safety wherever they are, including risks such as viral outbreaks. The right awareness and preparedness make the response the right one, and on time. Employees are an organisation’s key asset, and health and safety is part of how you look after them.",
   solutions:
-    "The profile offers integrated solutions in health and safety: health and safety consulting, training, safety and medical equipment, and emergency and other support medical services.",
+    "We bring health and safety together: consulting, training, safety and medical equipment, and emergency and other support medical services.",
   valueProposition: [
     "High quality, best in class solutions.",
     "Trainers accredited by top bodies in health and safety.",
     "Responsive solutions, using a highly customised approach.",
     "A collaborative delivery style, working closely with the client.",
-    "A focus on value. The profile says your satisfaction matters.",
+    "A focus on value. Your satisfaction matters.",
   ],
   approach: [
     {
       title: "Holistic interventions",
-      body: "An all-risks approach through an in-depth understanding of the operating environment, the risk profile, and the applicable measures. The profile describes this as all-round intervention, not a one-sided exercise for compliance only.",
+      body: "An all-risks approach, built on the operating environment, the risk profile, and the measures that apply. The work is all-round, not a one-sided exercise for compliance only.",
     },
     {
       title: "Tailored solutions",
-      body: "Solutions matched to the awareness level of the organisation, progressively imparting knowledge and offering what raises awareness and preparedness.",
+      body: "Solutions matched to the awareness level of the organisation, building knowledge and offering what raises awareness and preparedness.",
     },
     {
       title: "Health and safety maturity",
-      body: "The stated goal is not a one-off solution. It is to help an organisation enhance its health and safety rating. The profile refers to a safety chain and to maturity, and it does not name the steps of that chain in the text.",
+      body: "The aim is not a one-off fix. We help an organisation raise its health and safety standing and keep moving up the safety chain.",
     },
     {
       title: "Highly collaborative",
-      body: "Work done closely with the client on the way to a safer and healthier organisation.",
+      body: "We work closely with you on the way to a safer and healthier organisation.",
     },
   ],
   team: [
-    "The team described in the profile is multi-disciplinary: a medical doctor, risk management experts, engineers, health and safety trainers, fire marshals, a specialized care nurse, and a public health specialist, among others.",
-    "The profile says Life Plus can call on a network of over 30 competent experts when an assignment is scaled up.",
-    "Lead advisors have over 15 years of experience. The rest of the advisory team averages 8 years. Certified trainers are also practicing medics and first responders.",
+    "The team is multi-disciplinary: a medical doctor, risk management experts, engineers, health and safety trainers, fire marshals, a specialized care nurse, and a public health specialist, among others.",
+    "When an assignment needs more people, we can call on a network of over 30 experts.",
+    "Lead advisors have over 15 years of experience. The rest of the advisory team averages 8 years. Certified trainers are also practising medics and first responders.",
   ],
 };
 

@@ -19,7 +19,7 @@ export function CourseCard({ course }: { course: CourseRow }) {
         <p className="mt-3 flex-1 text-sm leading-6 text-muted">{course.shortDescription}</p>
         <div className="mt-5 flex items-end justify-between gap-3">
           <p>
-            <span className="block text-xs uppercase tracking-[0.12em] text-muted">Listed price</span>
+            <span className="block text-xs uppercase tracking-[0.12em] text-muted">Fee</span>
             <span className="font-serif text-2xl">{course.priceLabel}</span>
           </p>
           <Link

@@ -33,6 +33,13 @@ export const quizzes = [
   },
 ] as const;
 
+export function quizDurationLabel(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  if (rest === 0) return `${minutes} minutes`;
+  return `${minutes} minutes ${rest} seconds`;
+}
+
 export const faqs = [
   {
     question: "Where is the office?",
@@ -42,36 +49,36 @@ export const faqs = [
   {
     question: "How do we reach you, and when?",
     answer:
-      "Phone +254 768 823 257. The contact page also lists a hotline, +254 771 144918. Email info@lifeplus.co.ke. The site header gives the hours as Monday to Friday, 8:00–17:00.",
+      "Call +254 768 823 257, or the hotline on +254 771 144918. Email info@lifeplus.co.ke. The office is open Monday to Friday, 8:00–17:00.",
   },
   {
     question: "What does Life Plus Limited do?",
     answer:
-      "It is a boutique consultancy in emergency preparedness, response, and safety management training, established in 2014. The company profile also names health and safety consultancy (including health and safety audit and environmental audit), business continuity and disaster recovery planning, safety and medical equipment, and emergency support services: rescue, ambulatory care, and home care.",
+      "We are a boutique consultancy in emergency preparedness, response, and safety management training, established in 2014. We also consult on health and safety, including health and safety audits and environmental audits, plan business continuity and disaster recovery, supply safety and medical equipment, and provide rescue, ambulatory care, and home care.",
   },
   {
-    question: "Which courses are published, and what do they cost?",
+    question: "Which courses can I book, and what do they cost?",
     answer:
-      "Five courses are on the public list. Occupational Health & Safety, Advance, 3 days, listed at $55. Advanced Cardiac Life Support (ACLS), Advance, 3 days, listed at $220. Fire Marshall Training, Beginner, 2 days, listed at $75, with the course text also stating Kshs 7,500 per participant. First Aid Course, Beginner, 2 days, listed at $45. Basic Life Support, Advance, listed at $80. The BLS list shows 1 day and the course text says 2 days.",
+      "Occupational Health & Safety is an Advance course, 3 days, at $55. Advanced Cardiac Life Support (ACLS) is Advance, 3 days, at $220. Fire Marshall Training is Beginner, 2 days, listed at $75, with a course fee of Kshs 7,500 per participant. First Aid Course is Beginner, 2 days, at $45. Basic Life Support is Advance, at $80. Allow two days for Basic Life Support. Some listings show it as one day.",
   },
   {
     question: "How do I register for a course?",
     answer:
-      "Use the registration form and choose the course. It records a request for the team. It does not take payment. Published prices stay on the course page so you can see what the public list showed.",
+      "Use the registration form and choose the course. We confirm the place with you. Payment is arranged with the office, not on the form. The fee is on the course page.",
   },
   {
     question: "How do I ask for a quotation?",
     answer:
-      "Use the quotation form. Consultancy, environmental audit, equipment, and the emergency support services do not have published prices. Training prices that are published are on each course.",
+      "Use the quotation form. We quote consultancy, environmental audits, equipment, and emergency support for the brief you send. Course fees are on each course page.",
   },
   {
-    question: "Are there public events or a public quiz I can take here?",
+    question: "When is the next course, and can I take a quiz?",
     answer:
-      "The events page on the current site has no events listed. The ACLS course text says that programme is conducted once every month, without published dates. Four quizzes are listed (BLS, first aid, fire safety, and occupational health and safety). On the current site they ask you to log in, and the questions themselves are not published, so they are not reproduced here.",
+      "ACLS runs once every month over three full days. Ask us for the next date, or send preferred dates on the registration form. Most courses can also be held at your workplace. Practice quizzes for basic life support, first aid, fire safety, and occupational health and safety are for learners on those courses. Call the office if you want to sit one.",
   },
   {
-    question: "What accreditation is shown?",
+    question: "Who accredits the training?",
     answer:
-      "The public site’s accredited-by row shows the Directorate of Occupational Safety and Health Services and the National Industrial Training Authority. The company profile says trainers are accredited by top bodies in health and safety. The ACLS and BLS course pages say teaching follows American Heart Association guidelines.",
+      "We are accredited by the Directorate of Occupational Safety and Health Services and the National Industrial Training Authority. Trainers are accredited by leading health and safety bodies. ACLS and BLS follow American Heart Association guidelines.",
   },
 ] as const;

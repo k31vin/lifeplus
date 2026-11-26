@@ -13,7 +13,7 @@ export default function ContactPage() {
       <PageIntro
         eyebrow="Contact"
         title="Contact us"
-        lede="Send an enquiry, or use the phone and email below. The form is saved for the Life Plus team."
+        lede="Call, email, or send a message. The office is in Lavington, Monday to Friday, 8:00–17:00."
       />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <aside className="border border-line bg-cream p-6">

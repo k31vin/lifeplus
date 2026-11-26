@@ -246,7 +246,7 @@ export function QuoteForm({
       </div>
       <TextField id="quote-location" label="Location" name="preferredLocation" defaultValue={values.preferredLocation} error={errors.preferredLocation} />
       <AreaField id="quote-message" label="What do you need?" name="message" required defaultValue={values.message} error={errors.message} />
-      <p className="text-sm text-muted">Published training prices are on each course. Consultancy, equipment, and support services have no published price.</p>
+      <p className="text-sm text-muted">Course fees are on each course page. For consultancy, equipment, and support, tell us what you need and we will quote it.</p>
       <button className="btn btn-primary justify-self-start" type="submit" disabled={pending}>
         {pending ? "Sending…" : "Request a quotation"}
       </button>
@@ -301,7 +301,7 @@ export function RegistrationForm({
         <TextField id="reg-location" label="Preferred location" name="preferredLocation" defaultValue={values.preferredLocation} error={errors.preferredLocation} />
       </div>
       <AreaField id="reg-message" label="Notes" name="message" defaultValue={values.message} error={errors.message} />
-      <p className="text-sm text-muted">This records a request. It does not take payment.</p>
+      <p className="text-sm text-muted">We confirm your place with you. Payment is arranged with the office, not on this form.</p>
       <button className="btn btn-primary justify-self-start" type="submit" disabled={pending}>
         {pending ? "Sending…" : "Submit registration"}
       </button>

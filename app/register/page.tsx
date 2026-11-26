@@ -6,7 +6,7 @@ import { firstParam, type SearchParams } from "@/lib/params";
 
 export const metadata = {
   title: "Course registration",
-  description: "Request a place on a published Life Plus course. Payment is not taken on this form.",
+  description: "Request a place on a Life Plus course. We confirm the booking with you.",
 };
 
 export default function RegisterPage({ searchParams }: { searchParams: SearchParams }) {
@@ -15,7 +15,7 @@ export default function RegisterPage({ searchParams }: { searchParams: SearchPar
       <PageIntro
         eyebrow="Training"
         title="Course registration"
-        lede="Choose a published course and tell us who is coming. This saves a registration request. It does not take payment or create a login."
+        lede="Choose a course and tell us who is coming. We confirm the place with you. Payment is arranged with the office."
       />
       <Suspense fallback={<BlockFallback label="Loading courses" />}>
         <RegisterPanel searchParams={searchParams} />
