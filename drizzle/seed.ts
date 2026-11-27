@@ -6,6 +6,7 @@ import { courses as courseContent } from "../lib/content/courses";
 import { reviews as reviewContent } from "../lib/content/reviews";
 import { services as serviceContent } from "../lib/content/services";
 import { courses, reviews, services } from "../lib/db/schema";
+import { postgresSsl } from "../lib/db/ssl";
 
 config({ path: ".env" });
 
@@ -15,7 +16,7 @@ async function main() {
     throw new Error("DATABASE_URL is not set");
   }
 
-  const sql = postgres(url, { max: 1 });
+  const sql = postgres(url, { max: 1, ssl: postgresSsl(url) });
   const db = drizzle(sql);
 
   await db.delete(reviews);
