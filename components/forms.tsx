@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useLayoutEffect, useRef } from "react";
 import { submitContact, submitQuotation, submitRegistration } from "@/app/actions/enquiries";
 import { initialFormState, type FormState } from "@/lib/form-state";
 import { company } from "@/lib/content/site";
@@ -8,9 +8,25 @@ import { company } from "@/lib/content/site";
 type Option = { value: string; label: string };
 
 function Success({ state }: { state: FormState }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    node.focus({ preventScroll: true });
+    const place = () => {
+      const top = window.scrollY + node.getBoundingClientRect().top - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    };
+    place();
+    const frame = requestAnimationFrame(place);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
-    <div className="border border-line border-l-4 border-l-red bg-white p-6" role="status">
-      <h2 className="font-serif text-3xl">Received</h2>
+    <div ref={ref} tabIndex={-1} className="scroll-mt-28 border border-line border-l-4 border-l-red bg-white p-6 outline-none" role="status">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red">Received</p>
+      <h2 className="mt-2 font-serif text-3xl">Your request has been received</h2>
       <p className="mt-3 leading-7 text-muted">{state.message}</p>
       {state.reference ? (
         <p className="mt-4 text-sm">
@@ -18,7 +34,7 @@ function Success({ state }: { state: FormState }) {
         </p>
       ) : null}
       <p className="mt-4 text-sm leading-6 text-muted">
-        {company.phoneDisplay} · {company.email} · {company.hours}
+        The office will reply on {company.phoneDisplay} or {company.email}, {company.hours}.
       </p>
     </div>
   );

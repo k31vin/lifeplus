@@ -97,7 +97,7 @@ export async function submitContact(
     return {
       ok: true,
       reference,
-      message: "Your enquiry has been received.",
+      message: "Your enquiry has been received. The office will come back to you.",
     };
   } catch (error) {
     console.error(error);
@@ -168,7 +168,7 @@ export async function submitQuotation(
       preferredDates: blankToNull(parsed.data.preferredDates),
       preferredLocation: blankToNull(parsed.data.preferredLocation),
     });
-    const mailed = await notifyOffice("Quotation", reference, parsed.data.email, [
+    await notifyOffice("Quotation", reference, parsed.data.email, [
       `Name: ${parsed.data.name}`,
       `Email: ${parsed.data.email}`,
       `Phone: ${parsed.data.phone}`,
@@ -184,9 +184,7 @@ export async function submitQuotation(
     return {
       ok: true,
       reference,
-      message: mailed
-        ? "Your quotation request has been received. A copy has been sent to the Life Plus office."
-        : "Your quotation request has been received.",
+      message: "Your quotation request has been received. The office will come back to you.",
     };
   } catch (error) {
     console.error(error);
@@ -248,7 +246,7 @@ export async function submitRegistration(
       preferredDates: parsed.data.preferredDates,
       preferredLocation: blankToNull(parsed.data.preferredLocation),
     });
-    const mailed = await notifyOffice("Registration", reference, parsed.data.email, [
+    await notifyOffice("Registration", reference, parsed.data.email, [
       `Name: ${parsed.data.name}`,
       `Email: ${parsed.data.email}`,
       `Phone: ${parsed.data.phone}`,
@@ -263,9 +261,7 @@ export async function submitRegistration(
     return {
       ok: true,
       reference,
-      message: mailed
-        ? `Your registration request for ${course.title} has been received. A copy has been sent to the Life Plus office.`
-        : `Your registration request for ${course.title} has been received.`,
+      message: `Your registration for ${course.title} has been received. The office will confirm the place.`,
     };
   } catch (error) {
     console.error(error);

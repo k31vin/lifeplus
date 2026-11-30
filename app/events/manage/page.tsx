@@ -58,7 +58,7 @@ async function Editor() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted">This browser stays signed in for 30 minutes after the last change.</p>
         <form action={logoutEventsAdmin}>
-          <button className="text-sm font-semibold text-red" type="submit">
+          <button className="btn btn-ink" type="submit">
             Sign out
           </button>
         </form>
