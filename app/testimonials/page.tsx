@@ -5,7 +5,7 @@ export const metadata = {
   description: "A look at Life Plus training, from learners and sessions.",
 };
 
-const videoId = "RiiN8R1O0R8";
+const channelUploads = "UUFiUtNZ4Hj6ldmjve5nLSkQ";
 
 export default function TestimonialsPage() {
   return (
@@ -19,13 +19,16 @@ export default function TestimonialsPage() {
         <div className="aspect-video w-full bg-ink">
           <iframe
             className="h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/videoseries?list=${channelUploads}`}
             title="Life Plus training"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
         </div>
+        <p className="mt-3 text-sm text-muted">
+          When a film ends, the next one from the Life Plus channel starts. Use the player’s previous and next buttons to move between them.
+        </p>
       </div>
     </>
   );

@@ -56,7 +56,7 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
-          <a className="mt-6 inline-block text-sm font-semibold underline" href={company.mapsHref}>
+          <a className="mt-6 inline-block text-sm font-semibold underline" href={company.mapsHref} target="_blank" rel="noopener noreferrer">
             Search the address on a map
           </a>
         </aside>

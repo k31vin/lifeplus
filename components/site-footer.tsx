@@ -39,7 +39,7 @@ export function SiteFooter() {
             <a className="block hover:text-white" href={`mailto:${company.email}`}>
               {company.email}
             </a>
-            <a className="mt-2 inline-block underline" href={company.mapsHref}>
+            <a className="mt-2 inline-block underline" href={company.mapsHref} target="_blank" rel="noopener noreferrer">
               Map search
             </a>
           </address>
@@ -85,7 +85,7 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-4">
             {socialLinks.map((link) => (
               <li key={link.href}>
-                <a className="hover:text-white" href={link.href}>
+                <a className="hover:text-white" href={link.href} target="_blank" rel="noopener noreferrer">
                   {link.label}
                 </a>
               </li>

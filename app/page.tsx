@@ -9,19 +9,23 @@ import { listCourses, listServices } from "@/lib/db/queries";
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-white">
+      <section
+        className="relative isolate overflow-hidden bg-cover bg-center text-white"
+        style={{ backgroundImage: "url(/brand/globe-poster.jpg)" }}
+      >
         <video
           className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          poster="/brand/globe-poster.jpg"
           aria-hidden="true"
         >
           <source src="/brand/globe.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent" />
         <div className="relative mx-auto grid min-h-[34rem] max-w-6xl items-end gap-10 px-4 py-16 sm:min-h-[38rem] sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
