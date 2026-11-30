@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
 const COOKIE = "lifeplus_events";
+const SESSION_SECONDS = 30 * 60;
 
 function token(secret: string) {
   return createHmac("sha256", secret).update("events-admin").digest("hex");
@@ -30,6 +31,11 @@ export async function setEventsAdminCookie() {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24 * 14,
+    maxAge: SESSION_SECONDS,
   });
+}
+
+export async function clearEventsAdminCookie() {
+  const jar = await cookies();
+  jar.delete(COOKIE);
 }

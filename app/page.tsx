@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CourseCard } from "@/components/course-card";
+import { GlobeVideo } from "@/components/globe-video";
 import { BlockFallback } from "@/components/ui";
 import { company, namedClients, whyChooseUs } from "@/lib/content/site";
 import { listCourses, listServices } from "@/lib/db/queries";
@@ -13,18 +14,7 @@ export default function HomePage() {
         className="relative isolate overflow-hidden bg-cover bg-center text-white"
         style={{ backgroundImage: "url(/brand/globe-poster.jpg)" }}
       >
-        <video
-          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/brand/globe-poster.jpg"
-          aria-hidden="true"
-        >
-          <source src="/brand/globe.mp4" type="video/mp4" />
-        </video>
+        <GlobeVideo />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent" />
         <div className="relative mx-auto grid min-h-[34rem] max-w-6xl items-end gap-10 px-4 py-16 sm:min-h-[38rem] sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
@@ -51,7 +41,7 @@ export default function HomePage() {
             width={780}
             height={723}
             priority
-            className="h-auto w-full max-w-sm justify-self-start lg:justify-self-end"
+            className="h-auto w-full max-w-md justify-self-start lg:max-w-lg lg:justify-self-end"
           />
         </div>
       </section>

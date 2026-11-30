@@ -15,6 +15,7 @@ export const company = {
   poBox: "P.O. Box 18172-00100 GPO, Nairobi",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Intrade+Africa+Place+Block+B+Kauria+Close+Lavington+Nairobi",
+  whatsappHref: "https://wa.me/254768823257",
   vision: "To be the standard of excellence in health and safety in the region",
   mission:
     "To collaboratively improve the quality of life by enhancing health and safety practices.",

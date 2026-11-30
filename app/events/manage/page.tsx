@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { addEvent, loginEventsAdmin, removeEvent } from "@/app/actions/events";
+import { addEvent, loginEventsAdmin, logoutEventsAdmin, removeEvent } from "@/app/actions/events";
 import { BlockFallback, PageIntro } from "@/components/ui";
 import { listEvents } from "@/lib/db/queries";
 import { eventsAdminConfigured, isEventsAdmin } from "@/lib/events-admin";
@@ -55,6 +55,14 @@ async function Editor() {
   const rows = await listEvents();
   return (
     <div className="space-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">This browser stays signed in for 30 minutes after the last change.</p>
+        <form action={logoutEventsAdmin}>
+          <button className="text-sm font-semibold text-red" type="submit">
+            Sign out
+          </button>
+        </form>
+      </div>
       <form action={addEvent} className="grid gap-4 border border-line bg-white p-6">
         <label className="field">
           <span>Title</span>

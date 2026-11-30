@@ -2,7 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { createEvent, deleteEvent } from "@/lib/db/queries";
-import { eventsAdminConfigured, isEventsAdmin, setEventsAdminCookie } from "@/lib/events-admin";
+import {
+  clearEventsAdminCookie,
+  eventsAdminConfigured,
+  isEventsAdmin,
+  setEventsAdminCookie,
+} from "@/lib/events-admin";
 
 export async function loginEventsAdmin(formData: FormData) {
   if (!eventsAdminConfigured()) return;
@@ -13,8 +18,17 @@ export async function loginEventsAdmin(formData: FormData) {
   revalidatePath("/events/manage");
 }
 
+export async function logoutEventsAdmin() {
+  await clearEventsAdminCookie();
+  revalidatePath("/events/manage");
+}
+
 export async function addEvent(formData: FormData) {
-  if (!(await isEventsAdmin())) return;
+  if (!(await isEventsAdmin())) {
+    revalidatePath("/events/manage");
+    return;
+  }
+  await setEventsAdminCookie();
   const title = String(formData.get("title") ?? "").trim();
   const eventDate = String(formData.get("eventDate") ?? "").trim();
   const location = String(formData.get("location") ?? "").trim();
@@ -31,7 +45,11 @@ export async function addEvent(formData: FormData) {
 }
 
 export async function removeEvent(formData: FormData) {
-  if (!(await isEventsAdmin())) return;
+  if (!(await isEventsAdmin())) {
+    revalidatePath("/events/manage");
+    return;
+  }
+  await setEventsAdminCookie();
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/i.test(id)) return;
   await deleteEvent(id);
