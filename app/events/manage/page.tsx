@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import { addEvent, loginEventsAdmin, removeEvent } from "@/app/actions/events";
-import { PageIntro } from "@/components/ui";
+import { BlockFallback, PageIntro } from "@/components/ui";
 import { listEvents } from "@/lib/db/queries";
 import { eventsAdminConfigured, isEventsAdmin } from "@/lib/events-admin";
 
@@ -8,10 +9,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function ManageEventsPage() {
-  const configured = eventsAdminConfigured();
-  const allowed = await isEventsAdmin();
-
+export default function ManageEventsPage() {
   return (
     <>
       <PageIntro
@@ -19,26 +17,37 @@ export default async function ManageEventsPage() {
         title="Update training dates"
         lede="Add a dated session here and it appears on the events page."
       />
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        {!configured ? (
-          <p className="leading-7">
-            Set ADMIN_SECRET on the server, then open this page again and sign in with that password.
-          </p>
-        ) : allowed ? (
-          <Editor />
-        ) : (
-          <form action={loginEventsAdmin} className="grid max-w-sm gap-4 border border-line bg-white p-6">
-            <label className="field">
-              <span>Password</span>
-              <input name="password" type="password" autoComplete="current-password" required />
-            </label>
-            <button className="btn btn-primary justify-self-start" type="submit">
-              Sign in
-            </button>
-          </form>
-        )}
-      </div>
+      <Suspense fallback={<BlockFallback label="Loading the date editor" />}>
+        <ManageEvents />
+      </Suspense>
     </>
+  );
+}
+
+async function ManageEvents() {
+  const configured = eventsAdminConfigured();
+  const allowed = await isEventsAdmin();
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      {!configured ? (
+        <p className="leading-7">
+          Set ADMIN_SECRET on the server, then open this page again and sign in with that password.
+        </p>
+      ) : allowed ? (
+        <Editor />
+      ) : (
+        <form action={loginEventsAdmin} className="grid max-w-sm gap-4 border border-line bg-white p-6">
+          <label className="field">
+            <span>Password</span>
+            <input name="password" type="password" autoComplete="current-password" required />
+          </label>
+          <button className="btn btn-primary justify-self-start" type="submit">
+            Sign in
+          </button>
+        </form>
+      )}
+    </div>
   );
 }
 
