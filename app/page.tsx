@@ -22,23 +22,33 @@ export default function HomePage() {
           <source src="/brand/globe.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/40" />
-        <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-end px-4 py-16 sm:min-h-[38rem] sm:px-6 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
-            <span className="mr-2 inline-block h-2 w-2 bg-red align-middle" aria-hidden="true" />
-            Established {company.established} · Nairobi
-          </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] sm:text-6xl">
-            {company.legalName}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/85">{company.summary}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/training" className="btn btn-primary">
-              Browse training
-            </Link>
-            <Link href="/quotation" className="btn btn-light">
-              Request a quotation
-            </Link>
+        <div className="relative mx-auto grid min-h-[34rem] max-w-6xl items-end gap-10 px-4 py-16 sm:min-h-[38rem] sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              <span className="mr-2 inline-block h-2 w-2 bg-red align-middle" aria-hidden="true" />
+              Established {company.established} · Nairobi
+            </p>
+            <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] sm:text-6xl">
+              {company.legalName}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/85">{company.summary}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/training" className="btn btn-primary">
+                Browse training
+              </Link>
+              <Link href="/quotation" className="btn btn-light">
+                Request a quotation
+              </Link>
+            </div>
           </div>
+          <Image
+            src="/brand/photo-trainers.png"
+            alt="Two Life Plus trainers in blue hard hats, one holding rolled plans and one a clipboard."
+            width={780}
+            height={723}
+            priority
+            className="h-auto w-full max-w-sm justify-self-start lg:justify-self-end"
+          />
         </div>
       </section>
 
@@ -127,12 +137,44 @@ export default function HomePage() {
           </ul>
         </div>
         <Image
-          src="/brand/photo-trainers.png"
-          alt="Two Life Plus trainers wearing blue hard hats, one with rolled plans and one with a clipboard."
-          width={780}
-          height={723}
+          src="/photos/cpr-practice.jpg"
+          alt="A Life Plus trainer practising chest compressions with a learner during a first aid session."
+          width={690}
+          height={608}
           className="h-auto w-full max-w-md justify-self-center"
         />
+      </section>
+
+      <section className="border-t border-line bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-serif text-3xl">Training in practice</h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            Sessions are hands-on. Learners practise on manikins with the Life Plus team in the room.
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <Image
+              src="/photos/cpr-practice.jpg"
+              alt="Chest compressions practised on the floor during a Life Plus course."
+              width={690}
+              height={608}
+              className="h-64 w-full object-cover"
+            />
+            <Image
+              src="/photos/airway-training.jpg"
+              alt="A learner practising airway skills on a manikin while colleagues watch."
+              width={1200}
+              height={1600}
+              className="h-64 w-full object-cover"
+            />
+            <Image
+              src="/photos/bag-mask.jpg"
+              alt="A trainer demonstrating a bag-mask on a manikin beside an AED trainer."
+              width={1820}
+              height={1211}
+              className="h-64 w-full object-cover"
+            />
+          </div>
+        </div>
       </section>
 
       <section className="bg-cream">

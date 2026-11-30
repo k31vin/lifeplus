@@ -4,6 +4,7 @@ import { courseBySlug } from "@/lib/content/courses";
 import { serviceBySlug } from "@/lib/content/services";
 import { createEnquiry } from "@/lib/db/queries";
 import type { FormState } from "@/lib/form-state";
+import { sendEnquiryEmail } from "@/lib/mail";
 import {
   blankToNull,
   contactSchema,
@@ -32,6 +33,20 @@ function spam(formData: FormData): FormState | null {
 
 function failure(message: string, values: Record<string, string>, fieldErrors?: Record<string, string>): FormState {
   return { ok: false, message, values, fieldErrors };
+}
+
+async function notifyOffice(
+  kind: "Quotation" | "Registration" | "Enquiry",
+  reference: string,
+  replyTo: string,
+  lines: string[],
+) {
+  try {
+    return await sendEnquiryEmail({ kind, reference, replyTo, lines });
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
 }
 
 export async function submitContact(
@@ -70,6 +85,15 @@ export async function submitContact(
       subject: parsed.data.subject,
       message: parsed.data.message,
     });
+    await notifyOffice("Enquiry", reference, parsed.data.email, [
+      `Name: ${parsed.data.name}`,
+      `Email: ${parsed.data.email}`,
+      `Phone: ${parsed.data.phone}`,
+      `Organisation: ${parsed.data.organisation || ""}`,
+      `Subject: ${parsed.data.subject}`,
+      "",
+      parsed.data.message,
+    ]);
     return {
       ok: true,
       reference,
@@ -144,10 +168,25 @@ export async function submitQuotation(
       preferredDates: blankToNull(parsed.data.preferredDates),
       preferredLocation: blankToNull(parsed.data.preferredLocation),
     });
+    const mailed = await notifyOffice("Quotation", reference, parsed.data.email, [
+      `Name: ${parsed.data.name}`,
+      `Email: ${parsed.data.email}`,
+      `Phone: ${parsed.data.phone}`,
+      `Organisation: ${parsed.data.organisation || ""}`,
+      `Service: ${knownService?.title ?? service}`,
+      `Course: ${course?.title ?? ""}`,
+      `People: ${parsed.data.participants || ""}`,
+      `Preferred dates: ${parsed.data.preferredDates || ""}`,
+      `Location: ${parsed.data.preferredLocation || ""}`,
+      "",
+      parsed.data.message,
+    ]);
     return {
       ok: true,
       reference,
-      message: "Your quotation request has been received.",
+      message: mailed
+        ? "Your quotation request has been received. A copy has been sent to the Life Plus office."
+        : "Your quotation request has been received.",
     };
   } catch (error) {
     console.error(error);
@@ -209,10 +248,24 @@ export async function submitRegistration(
       preferredDates: parsed.data.preferredDates,
       preferredLocation: blankToNull(parsed.data.preferredLocation),
     });
+    const mailed = await notifyOffice("Registration", reference, parsed.data.email, [
+      `Name: ${parsed.data.name}`,
+      `Email: ${parsed.data.email}`,
+      `Phone: ${parsed.data.phone}`,
+      `Organisation: ${parsed.data.organisation || ""}`,
+      `Course: ${course.title}`,
+      `People: ${parsed.data.participants}`,
+      `Preferred dates: ${parsed.data.preferredDates}`,
+      `Location: ${parsed.data.preferredLocation || ""}`,
+      "",
+      parsed.data.message || "",
+    ]);
     return {
       ok: true,
       reference,
-      message: `Your registration request for ${course.title} has been received. Payment is not taken on this form.`,
+      message: mailed
+        ? `Your registration request for ${course.title} has been received. A copy has been sent to the Life Plus office.`
+        : `Your registration request for ${course.title} has been received.`,
     };
   } catch (error) {
     console.error(error);

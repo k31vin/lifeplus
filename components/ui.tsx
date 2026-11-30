@@ -38,6 +38,15 @@ export function Accredited() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red">Accredited by</p>
         <div className="mt-5 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-12">
+          <div className="bg-ink px-4 py-3">
+            <Image
+              src="/brand/logo-aha.png"
+              alt="American Heart Association Authorized Training Site"
+              width={379}
+              height={94}
+              className="h-10 w-auto"
+            />
+          </div>
           <Image
             src="/brand/logo-doshs.png"
             alt="Directorate of Occupational Safety and Health Services"

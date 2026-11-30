@@ -1,7 +1,7 @@
 import { io } from "next/cache";
-import { and, asc, eq, ilike, or, type SQL } from "drizzle-orm";
+import { and, asc, eq, gte, ilike, or, type SQL } from "drizzle-orm";
 import { getDb } from "./index";
-import { courses, enquiries, reviews, services, type EnquiryInsert } from "./schema";
+import { courses, enquiries, events, reviews, services, type EnquiryInsert } from "./schema";
 
 export type CourseFilters = {
   q?: string;
@@ -71,7 +71,7 @@ export async function getCourse(slug: string) {
   const courseReviews = await db
     .select()
     .from(reviews)
-    .where(eq(reviews.courseSlug, slug));
+    .where(and(eq(reviews.courseSlug, slug), gte(reviews.rating, 4)));
   return { course, reviews: courseReviews };
 }
 
@@ -89,7 +89,27 @@ export async function listReviews() {
     })
     .from(reviews)
     .innerJoin(courses, eq(courses.slug, reviews.courseSlug))
+    .where(gte(reviews.rating, 4))
     .orderBy(asc(courses.sortOrder));
+}
+
+export async function listEvents() {
+  await io();
+  return getDb().select().from(events).orderBy(asc(events.eventDate));
+}
+
+export async function createEvent(values: {
+  title: string;
+  eventDate: string;
+  location: string | null;
+  details: string | null;
+}) {
+  const [row] = await getDb().insert(events).values(values).returning({ id: events.id });
+  return row?.id;
+}
+
+export async function deleteEvent(id: string) {
+  await getDb().delete(events).where(eq(events.id, id));
 }
 
 export async function createEnquiry(values: EnquiryInsert) {

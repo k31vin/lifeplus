@@ -68,9 +68,9 @@ export const courses: CourseContent[] = [
     category: "Health & Safety Programs",
     level: "advance",
     durationLabel: "3 days",
-    priceLabel: "$55",
+    priceLabel: "$769",
     notes: [
-      "Advance level. Fee $55.",
+      "Advance level. Fee $769 per person.",
       "18 hours, to be completed within 9 weeks. Usually 3 consecutive days, or one day a week for three weeks.",
       "This is a workplace first aid course. A health and safety audit is arranged separately.",
     ],
@@ -126,9 +126,9 @@ export const courses: CourseContent[] = [
     category: "Medical Programs",
     level: "advance",
     durationLabel: "3 days",
-    priceLabel: "$220",
+    priceLabel: "$192",
     notes: [
-      "Advance level. Fee $220.",
+      "Advance level. Fee $192 per person.",
       "Runs once every month, over 3 full days.",
       "The certificate is valid for 3 years.",
     ],
@@ -155,7 +155,7 @@ export const courses: CourseContent[] = [
         paragraphs: [
           "The programme presents 10 interactive hospital-based cases to teach ACLS knowledge, building on BLS for healthcare providers and on continuous, high-quality CPR.",
           "Providers practise treating adult victims of cardiac arrest or other cardiopulmonary emergencies, and earn an ACLS certificate of completion for the healthcare providers course.",
-          "ACLS runs once every month and takes 3 full days with experienced instructors. Teaching follows American Heart Association (AHA) guidelines. The certificate is valid for 3 years. The fee is $220.",
+          "ACLS runs once every month and takes 3 full days with experienced instructors. Teaching follows American Heart Association (AHA) guidelines. The certificate is valid for 3 years. The fee is $192 per person.",
         ],
       },
     ],
@@ -174,8 +174,8 @@ export const courses: CourseContent[] = [
     durationLabel: "2 days",
     priceLabel: "$75",
     notes: [
-      "Listed at $75.",
-      "A course fee of Kshs 7,500 per participant covers the full course, including resource material, learning aids, and writing material.",
+      "Beginner level. Fee $75 per person.",
+      "The fee covers resource material, learning aids, and writing material.",
     ],
     sections: [
       {
@@ -203,7 +203,7 @@ export const courses: CourseContent[] = [
       {
         heading: "Fee",
         paragraphs: [
-          "Kshs 7,500 per participant for the full course. The fee covers resource material, learning aids, and writing material. The course is also listed at $75.",
+          "$75 per person for the full course. The fee covers resource material, learning aids, and writing material.",
         ],
       },
     ],
@@ -220,9 +220,9 @@ export const courses: CourseContent[] = [
     category: "Health & Safety Programs",
     level: "beginner",
     durationLabel: "2 days",
-    priceLabel: "$45",
+    priceLabel: "$75",
     notes: [
-      "Beginner level. Fee $45.",
+      "Beginner level. Fee $75 per person.",
       "This is a re-qualification course for people who already hold a valid first aid certificate.",
     ],
     sections: [
@@ -273,7 +273,7 @@ export const courses: CourseContent[] = [
     durationLabel: "1 day",
     priceLabel: "$80",
     notes: [
-      "Advance level. Fee $80.",
+      "Advance level. Fee $80 per person.",
       "Allow two days. You may also see this course listed as one day.",
       "Taught by the Life Plus team.",
     ],
@@ -315,7 +315,7 @@ export const courses: CourseContent[] = [
         heading: "Certification and duration",
         paragraphs: [
           "On successful completion, students receive a BLS for Healthcare Providers course completion certificate, valid for two years.",
-          "Allow two days. The fee is $80. You may also see this course listed as one day.",
+          "Allow two days. The fee is $80 per person. You may also see this course listed as one day.",
         ],
       },
     ],

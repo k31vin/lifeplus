@@ -1,54 +1,32 @@
-import Link from "next/link";
-import { Suspense } from "react";
-import { BlockFallback, PageIntro, Stars } from "@/components/ui";
-import { listReviews } from "@/lib/db/queries";
+import { PageIntro } from "@/components/ui";
 
 export const metadata = {
   title: "Testimonials",
-  description: "What learners have said about Life Plus courses.",
+  description: "A look at Life Plus training, from learners and sessions.",
 };
+
+const videoId = "RiiN8R1O0R8";
 
 export default function TestimonialsPage() {
   return (
     <>
       <PageIntro
         eyebrow="Testimonials"
-        title="From our learners"
-        lede="Ratings and comments from people who have taken our courses."
+        title="From our training sessions"
+        lede="Hear how a Life Plus course runs, and what learners take back to work."
       />
-      <Suspense fallback={<BlockFallback label="Loading reviews" />}>
-        <ReviewList />
-      </Suspense>
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+        <div className="aspect-video w-full bg-ink">
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+            title="Life Plus training"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </div>
     </>
-  );
-}
-
-async function ReviewList() {
-  const reviews = await listReviews();
-  if (reviews.length === 0) {
-    return <p className="mx-auto max-w-6xl px-4 py-12 text-muted sm:px-6">No reviews yet.</p>;
-  }
-
-  return (
-    <div className="mx-auto grid max-w-6xl gap-4 px-4 py-12 sm:px-6">
-      {reviews.map((review) => (
-        <article key={review.id} className="border border-line bg-white p-6">
-          <Stars rating={review.rating} />
-          <h2 className="mt-3 font-serif text-2xl">{review.authorName}</h2>
-          <p className="text-sm text-muted">{review.publishedLabel}</p>
-          {review.body ? (
-            <p className="mt-4 max-w-3xl leading-7">{review.body}</p>
-          ) : (
-            <p className="mt-4 text-muted">Rated five stars.</p>
-          )}
-          <p className="mt-4 text-sm">
-            On{" "}
-            <Link href={`/training/${review.courseSlug}`} className="font-semibold underline">
-              {review.courseTitle}
-            </Link>
-          </p>
-        </article>
-      ))}
-    </div>
   );
 }

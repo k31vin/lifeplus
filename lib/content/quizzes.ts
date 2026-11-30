@@ -59,7 +59,7 @@ export const faqs = [
   {
     question: "Which courses can I book, and what do they cost?",
     answer:
-      "Occupational Health & Safety is an Advance course, 3 days, at $55. Advanced Cardiac Life Support (ACLS) is Advance, 3 days, at $220. Fire Marshall Training is Beginner, 2 days, listed at $75, with a course fee of Kshs 7,500 per participant. First Aid Course is Beginner, 2 days, at $45. Basic Life Support is Advance, at $80. Allow two days for Basic Life Support. Some listings show it as one day.",
+      "Occupational Health & Safety is an Advance course, 3 days, at $769 per person. Advanced Cardiac Life Support (ACLS) is Advance, 3 days, at $192 per person. Fire Marshall Training is Beginner, 2 days, at $75 per person. First Aid Course is Beginner, 2 days, at $75 per person. Basic Life Support is Advance, at $80 per person. Allow two days for Basic Life Support. Some listings show it as one day.",
   },
   {
     question: "How do I register for a course?",
@@ -74,11 +74,11 @@ export const faqs = [
   {
     question: "When is the next course, and can I take a quiz?",
     answer:
-      "ACLS runs once every month over three full days. Ask us for the next date, or send preferred dates on the registration form. Most courses can also be held at your workplace. Practice quizzes for basic life support, first aid, fire safety, and occupational health and safety are for learners on those courses. Call the office if you want to sit one.",
+      "ACLS runs once every month over three full days. Ask us for the next date, or send preferred dates on the registration form. Most courses can also be held at your workplace. After the training, learners sit the assessment for that course. The Life Plus team marks it and sends a report.",
   },
   {
     question: "Who accredits the training?",
     answer:
-      "We are accredited by the Directorate of Occupational Safety and Health Services and the National Industrial Training Authority. Trainers are accredited by leading health and safety bodies. ACLS and BLS follow American Heart Association guidelines.",
+      "We are accredited by the Directorate of Occupational Safety and Health Services and the National Industrial Training Authority, and we are an American Heart Association authorised training site. ACLS and BLS follow American Heart Association guidelines.",
   },
 ] as const;

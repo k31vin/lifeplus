@@ -39,6 +39,15 @@ export const courses = pgTable("courses", {
   sortOrder: integer("sort_order").notNull(),
 });
 
+export const events = pgTable("events", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: text("title").notNull(),
+  eventDate: text("event_date").notNull(),
+  location: text("location"),
+  details: text("details"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const reviews = pgTable("reviews", {
   id: uuid("id").primaryKey().defaultRandom(),
   courseSlug: text("course_slug")
@@ -96,4 +105,5 @@ export const enquiries = pgTable(
 export type ServiceRow = typeof services.$inferSelect;
 export type CourseRow = typeof courses.$inferSelect;
 export type ReviewRow = typeof reviews.$inferSelect;
+export type EventRow = typeof events.$inferSelect;
 export type EnquiryInsert = typeof enquiries.$inferInsert;

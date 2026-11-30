@@ -4,7 +4,7 @@ import { faqs, quizDurationLabel, quizzes } from "@/lib/content/quizzes";
 
 export const metadata = {
   title: "Questions",
-  description: "Practice quizzes and answers about Life Plus training, services, and how to reach the office.",
+  description: "Course assessments at Life Plus, and answers about training, services, and the office.",
 };
 
 export default function QuestionsPage() {
@@ -12,19 +12,19 @@ export default function QuestionsPage() {
     <>
       <PageIntro
         eyebrow="Questions"
-        title="Quizzes and answers"
-        lede="Practice quizzes cover basic life support, first aid, fire safety, and occupational health and safety. They are for learners on those courses. Call the office if you want to sit one."
+        title="Assessments and answers"
+        lede="Register for a course, attend the training, then sit the assessment. The Life Plus team marks the score and sends you a report."
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 className="font-serif text-3xl">Practice quizzes</h2>
+        <h2 className="font-serif text-3xl">Assessments after training</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {quizzes.map((quiz) => (
             <li key={quiz.slug} className="border border-line bg-white p-5">
               <h3 className="font-serif text-2xl">{quiz.title}</h3>
               <p className="mt-2 text-sm text-muted">{quiz.summary}</p>
               <p className="mt-3 text-sm">Duration: {quizDurationLabel(quiz.durationSeconds)}</p>
-              <Link href={`/training/${quiz.courseSlug}`} className="mt-3 inline-block font-semibold text-red">
-                {quiz.courseTitle}
+              <Link href={`/register?course=${quiz.courseSlug}`} className="mt-3 inline-block font-semibold text-red">
+                Register for {quiz.courseTitle}
               </Link>
             </li>
           ))}
