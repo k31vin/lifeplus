@@ -27,12 +27,14 @@ export default function RegisterPage({ searchParams }: { searchParams: SearchPar
 async function RegisterPanel({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const courses = await listCourses();
+  const course = firstParam(params.course);
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <div className="border border-line bg-white p-6">
         <RegistrationForm
-          defaultCourse={firstParam(params.course)}
-          courses={courses.map((course) => ({ value: course.slug, label: course.title }))}
+          key={course || "choose"}
+          defaultCourse={course}
+          courses={courses.map((item) => ({ value: item.slug, label: item.title }))}
         />
       </div>
     </div>

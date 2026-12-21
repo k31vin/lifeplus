@@ -59,7 +59,7 @@ export const faqs = [
   {
     question: "Which courses can I book, and what do they cost?",
     answer:
-      "Occupational Health & Safety is an Advance course, 3 days, at $769 per person. Advanced Cardiac Life Support (ACLS) is Advance, 3 days, at $192 per person. Fire Marshall Training is Beginner, 2 days, at $75 per person. First Aid Course is Beginner, 2 days, at $75 per person. Basic Life Support is Advance, at $80 per person. Allow two days for Basic Life Support. Some listings show it as one day.",
+      "Occupational Health & Safety is an Advance course, 3 days, at $769 per person. Advanced Cardiac Life Support (ACLS) is Advance, 3 days, at $192 per person. Fire Marshall Training is Beginner, 2 days, at $75 per person. First Aid Course is Beginner, 2 days, at $75 per person. Basic Life Support is Advance, 1 day, at $80 per person.",
   },
   {
     question: "How do I register for a course?",

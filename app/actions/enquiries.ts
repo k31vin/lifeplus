@@ -20,15 +20,16 @@ const quoteServices = new Set([
   "not-sure",
 ]);
 
-function spam(formData: FormData): FormState | null {
-  const trap = String(formData.get("company_url") ?? "");
-  if (trap.trim().length > 0) {
-    return {
-      ok: true,
-      message: "Thank you. Your request has been received.",
-    };
-  }
-  return null;
+function honeypotFilled(formData: FormData) {
+  return String(formData.get("hp_field") ?? "").trim().length > 0;
+}
+
+function oldCompanyUrlFilled(formData: FormData) {
+  return String(formData.get("company_url") ?? "").trim().length > 0;
+}
+
+function rejectedWithoutDetails(): FormState {
+  return { ok: false };
 }
 
 function failure(message: string, values: Record<string, string>, fieldErrors?: Record<string, string>): FormState {
@@ -53,8 +54,7 @@ export async function submitContact(
   _state: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const trapped = spam(formData);
-  if (trapped) return trapped;
+  if (honeypotFilled(formData)) return rejectedWithoutDetails();
 
   const values = readFields(formData, [
     "name",
@@ -66,6 +66,7 @@ export async function submitContact(
   ]);
   const parsed = contactSchema.safeParse(values);
   if (!parsed.success) {
+    if (oldCompanyUrlFilled(formData)) return rejectedWithoutDetails();
     return failure(
       "Please correct the highlighted fields.",
       values,
@@ -112,8 +113,7 @@ export async function submitQuotation(
   _state: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const trapped = spam(formData);
-  if (trapped) return trapped;
+  if (honeypotFilled(formData)) return rejectedWithoutDetails();
 
   const values = readFields(formData, [
     "name",
@@ -129,6 +129,7 @@ export async function submitQuotation(
   ]);
   const parsed = quotationSchema.safeParse(values);
   if (!parsed.success) {
+    if (oldCompanyUrlFilled(formData)) return rejectedWithoutDetails();
     return failure(
       "Please correct the highlighted fields.",
       values,
@@ -199,8 +200,7 @@ export async function submitRegistration(
   _state: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const trapped = spam(formData);
-  if (trapped) return trapped;
+  if (honeypotFilled(formData)) return rejectedWithoutDetails();
 
   const values = readFields(formData, [
     "name",
@@ -215,6 +215,7 @@ export async function submitRegistration(
   ]);
   const parsed = registrationSchema.safeParse(values);
   if (!parsed.success) {
+    if (oldCompanyUrlFilled(formData)) return rejectedWithoutDetails();
     return failure(
       "Please correct the highlighted fields.",
       values,

@@ -274,7 +274,6 @@ export const courses: CourseContent[] = [
     priceLabel: "$80",
     notes: [
       "Advance level. Fee $80 per person.",
-      "Allow two days. You may also see this course listed as one day.",
       "Taught by the Life Plus team.",
     ],
     sections: [
@@ -315,7 +314,6 @@ export const courses: CourseContent[] = [
         heading: "Certification and duration",
         paragraphs: [
           "On successful completion, students receive a BLS for Healthcare Providers course completion certificate, valid for two years.",
-          "Allow two days. The fee is $80 per person. You may also see this course listed as one day.",
         ],
       },
     ],

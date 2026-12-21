@@ -87,4 +87,4 @@ These were not copied because they are not established by the live pages or the 
 - The BLS page’s all-week “Whole Day” class grid, which reads as an unset timetable.
 - The contact-page hours “Monday–Saturday 8:00–18:00”. The site header, and this rebuild, use Monday–Friday 8:00–17:00.
 
-Where a live course page disagrees with itself, both facts stay. Fire Marshall Training is listed at $75 and the body also states Kshs 7,500. Basic Life Support is listed as 1 day and the description says 2 days. A few obvious typos in course text were corrected (scalds, resuscitation). The live ACLS summary is cut off at “prearres”; the course page completes that word as prearrest.
+Where a live course page disagrees with itself, both facts stay. Fire Marshall Training is listed at $75 and the body also states Kshs 7,500. Basic Life Support is 1 day at $80 per person. A few obvious typos in course text were corrected (scalds, resuscitation). The live ACLS summary is cut off at “prearres”; the course page completes that word as prearrest.

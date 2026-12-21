@@ -180,12 +180,16 @@ function SelectField({
   );
 }
 
+function recorded(state: FormState) {
+  return state.ok && Boolean(state.reference);
+}
+
 function Honeypot() {
   return (
     <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
       <label>
-        Company URL
-        <input name="company_url" tabIndex={-1} autoComplete="off" defaultValue="" />
+        Leave this blank
+        <input name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
       </label>
     </div>
   );
@@ -193,7 +197,7 @@ function Honeypot() {
 
 export function ContactForm() {
   const [state, action, pending] = useActionState(submitContact, initialFormState);
-  if (state.ok) return <Success state={state} />;
+  if (recorded(state)) return <Success state={state} />;
   const values = state.values ?? {};
   const errors = state.fieldErrors ?? {};
 
@@ -226,7 +230,7 @@ export function QuoteForm({
   defaultService?: string;
 }) {
   const [state, action, pending] = useActionState(submitQuotation, initialFormState);
-  if (state.ok) return <Success state={state} />;
+  if (recorded(state)) return <Success state={state} />;
   const values = state.values ?? {};
   const errors = state.fieldErrors ?? {};
   const selectedService = values.service || defaultService;
@@ -280,7 +284,7 @@ export function RegistrationForm({
   lockedTitle?: string;
 }) {
   const [state, action, pending] = useActionState(submitRegistration, initialFormState);
-  if (state.ok) return <Success state={state} />;
+  if (recorded(state)) return <Success state={state} />;
   const values = state.values ?? {};
   const errors = state.fieldErrors ?? {};
   const selected = values.course || defaultCourse;

@@ -129,6 +129,7 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
             <h2 className="font-serif text-2xl">Register for this course</h2>
             <div className="mt-4">
               <RegistrationForm
+                key={course.slug}
                 courses={[{ value: course.slug, label: course.title }]}
                 defaultCourse={course.slug}
                 lockedTitle={course.title}
