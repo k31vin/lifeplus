@@ -108,6 +108,18 @@ export async function createEvent(values: {
   return row?.id;
 }
 
+export async function updateEvent(
+  id: string,
+  values: {
+    title: string;
+    eventDate: string;
+    location: string | null;
+    details: string | null;
+  },
+) {
+  await getDb().update(events).set(values).where(eq(events.id, id));
+}
+
 export async function deleteEvent(id: string) {
   await getDb().delete(events).where(eq(events.id, id));
 }

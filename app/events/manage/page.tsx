@@ -1,8 +1,10 @@
 import { Suspense } from "react";
-import { addEvent, loginEventsAdmin, logoutEventsAdmin, removeEvent } from "@/app/actions/events";
+import { addEvent, loginEventsAdmin, logoutEventsAdmin, removeEvent, saveEvent } from "@/app/actions/events";
 import { BlockFallback, PageIntro } from "@/components/ui";
 import { listEvents } from "@/lib/db/queries";
+import { splitEvents } from "@/lib/event-dates";
 import { eventsAdminConfigured, isEventsAdmin } from "@/lib/events-admin";
+import type { EventRow } from "@/lib/db/schema";
 
 export const metadata = {
   title: "Update training dates",
@@ -15,7 +17,7 @@ export default function ManageEventsPage() {
       <PageIntro
         eyebrow="Events"
         title="Update training dates"
-        lede="Add a dated session here and it appears on the events page."
+        lede="Add a date, change it, or remove it. A date that has passed leaves the upcoming list and shows under past events."
       />
       <Suspense fallback={<BlockFallback label="Loading the date editor" />}>
         <ManageEvents />
@@ -51,8 +53,48 @@ async function ManageEvents() {
   );
 }
 
+function EventForm({ event }: { event: EventRow }) {
+  const past = splitEvents([event]).past.length > 0;
+  return (
+    <div className="border border-line bg-white p-6">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red">
+        {past ? "Past" : "Upcoming"}
+      </p>
+      <form action={saveEvent} className="mt-4 grid gap-4">
+        <input type="hidden" name="id" value={event.id} />
+        <label className="field">
+          <span>Title</span>
+          <input name="title" required defaultValue={event.title} />
+        </label>
+        <label className="field">
+          <span>Date</span>
+          <input name="eventDate" type="date" required defaultValue={event.eventDate} />
+        </label>
+        <label className="field">
+          <span>Location</span>
+          <input name="location" defaultValue={event.location ?? ""} />
+        </label>
+        <label className="field">
+          <span>Details</span>
+          <textarea name="details" rows={4} defaultValue={event.details ?? ""} />
+        </label>
+        <button className="btn btn-primary justify-self-start" type="submit">
+          Save changes
+        </button>
+      </form>
+      <form action={removeEvent} className="mt-3">
+        <input type="hidden" name="id" value={event.id} />
+        <button className="text-sm font-semibold text-red" type="submit">
+          Remove
+        </button>
+      </form>
+    </div>
+  );
+}
+
 async function Editor() {
-  const rows = await listEvents();
+  const { upcoming, past } = splitEvents(await listEvents());
+  const rows = [...upcoming, ...past];
   return (
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -84,26 +126,13 @@ async function Editor() {
           Add this date
         </button>
       </form>
-      <ul className="divide-y divide-line border border-line bg-white">
-        {rows.length === 0 ? <li className="p-4 text-muted">No dates yet.</li> : null}
+      <section className="space-y-4">
+        <h2 className="font-serif text-3xl">Saved dates</h2>
+        {rows.length === 0 ? <p className="text-muted">No dates yet.</p> : null}
         {rows.map((event) => (
-          <li key={event.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-            <div>
-              <p className="font-semibold">{event.title}</p>
-              <p className="text-sm text-muted">
-                {event.eventDate}
-                {event.location ? ` · ${event.location}` : ""}
-              </p>
-            </div>
-            <form action={removeEvent}>
-              <input type="hidden" name="id" value={event.id} />
-              <button className="text-sm font-semibold text-red" type="submit">
-                Remove
-              </button>
-            </form>
-          </li>
+          <EventForm key={event.id} event={event} />
         ))}
-      </ul>
+      </section>
     </div>
   );
 }
